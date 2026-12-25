@@ -1,5 +1,15 @@
 const projects = [
   {
+    id: 'ots', title: 'Optimizing Transportation for Sustainability', demo: 'https://ots-vishakha.onrender.com/', category: 'software', label: 'Sustainable ride-sharing · Group project', repo: 'OTS-Sustainable-Transportation', repoPrivate: true,
+    visualTitle: 'A shared ride, from start to finish.', visualNodes: ['Rider', 'Vehicle', 'Shared ride'], visualNote: 'Spring Boot · Ride scheduling · Reward points',
+    summary: 'My group and I built a ride-sharing app where riders can register a vehicle, offer a trip, and join an available ride.',
+    tools: ['Java', 'Spring Boot', 'JPA', 'Apache Derby', 'Selenium', 'Render'],
+    problem: 'Helped riders arrange shared trips and compare the vehicle and fuel options available for a journey.',
+    implementation: ['Used Spring Boot and JPA to manage riders, vehicles, and rides in an Apache Derby database.', 'Added one-time and recurring rides, available-ride listings, and a flow for joining another rider’s trip.', 'Used Selenium to read route distances from Google Maps and calculate ride reward points.'],
+    result: 'Riders can offer a trip, join another rider’s journey, and earn reward points based on distance. Deployed the app on Render’s free plan. The demo may take a couple of minutes to wake up, and records may reset after a restart.',
+    evidence: []
+  },
+  {
   "id": "ucinsure",
   "title": "UCInsure",
   "demo": "https://ucinsure-vishakha.onrender.com/",
@@ -83,9 +93,10 @@ const grid = document.querySelector('#projects');
 const dialog = document.querySelector('#case-study');
 const content = document.querySelector('#case-content');
 const sourceUrl = (project, path = '') => `https://github.com/Vishy003/${project.repo}${path ? `/${path.endsWith('/') ? 'tree' : 'blob'}/${project.branch || 'main'}/${path}` : ''}`;
+const projectVisual = (project) => `<div class="architecture"><span class="flow-title">${project.visualTitle || 'A booking, from end to end.'}</span><div class="flow">${(project.visualNodes || ['React', 'FastAPI', 'SQLite']).map(node => `<span>${node}</span>`).join('<small>→</small>')}</div><p>${project.visualNote || 'REST + GraphQL · Account access · Booking rules'}</p></div>`;
 const tags = (project) => `<div class="tags">${project.tools.map(tool => `<span>${tool}</span>`).join('')}</div>`;
 
-grid.innerHTML = projects.map(project => `<article class="project" data-category="${project.category}"><div class="project-visual">${project.image ? `<img src="${project.image}" alt="${project.imageAlt}" loading="lazy" width="600" height="300">${project.caption ? `<span class="image-note">${project.caption}</span>` : ''}` : '<div class="architecture"><span class="flow-title">A booking, from end to end.</span><div class="flow"><span>React</span><small>→</small><span>FastAPI</span><small>→</small><span>SQLite</span></div><p>REST + GraphQL · Account access · Booking rules</p></div>'}</div><div class="project-body"><span class="project-label">${project.label}</span><h3>${project.title}</h3><p>${project.summary}</p>${tags(project)}<div class="project-links">${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>` : ''}<button class="case-button" data-case="${project.id}">Read about the project ↗</button><a href="${sourceUrl(project)}" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div></article>`).join('');
+grid.innerHTML = projects.map(project => `<article class="project" data-category="${project.category}"><div class="project-visual">${project.image ? `<img src="${project.image}" alt="${project.imageAlt}" loading="lazy" width="600" height="300">${project.caption ? `<span class="image-note">${project.caption}</span>` : ''}` : projectVisual(project)}</div><div class="project-body"><span class="project-label">${project.label}</span><h3>${project.title}</h3><p>${project.summary}</p>${tags(project)}<div class="project-links">${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>` : ''}<button class="case-button" data-case="${project.id}">Read about the project ↗</button>${project.repoPrivate ? '<span>Source kept private</span>' : `<a href="${sourceUrl(project)}" target="_blank" rel="noopener noreferrer">Source code ↗</a>`}</div></div></article>`).join('');
 
 let lastTrigger;
 grid.addEventListener('click', event => {
@@ -93,7 +104,7 @@ grid.addEventListener('click', event => {
   if (!trigger) return;
   const project = projects.find(item => item.id === trigger.dataset.case);
   lastTrigger = trigger;
-  content.innerHTML = `<p class="project-label">${project.label}</p><h2 id="case-title">${project.title}</h2>${tags(project)}${project.demo ? `<p><a class="button primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">Open live demo ↗</a></p>` : ''}${project.image ? `<img class="case-image" src="${project.image}" alt="${project.imageAlt}">${project.caption ? `<p class="image-note-static">${project.caption}</p>` : ''}` : ''}<section class="case-section"><h3>The goal</h3><p>${project.problem}</p></section><section class="case-section"><h3>What went into it</h3><ul>${project.implementation.map(item => `<li>${item}</li>`).join('')}</ul></section><section class="case-section"><h3>The result</h3><p>${project.result}</p></section>${project.extraImage ? `<img class="case-image" src="${project.extraImage}" alt="Recording Glasses system architecture diagram">` : ''}<section class="case-section"><h3>Code and project notes</h3><ul>${project.evidence.map(item => `<li><a href="${sourceUrl(project, item.path)}" target="_blank" rel="noopener noreferrer">${item.label} ↗</a></li>`).join('')}</ul></section>`;
+  content.innerHTML = `<p class="project-label">${project.label}</p><h2 id="case-title">${project.title}</h2>${tags(project)}${project.demo ? `<p><a class="button primary" href="${project.demo}" target="_blank" rel="noopener noreferrer">Open live demo ↗</a></p>` : ''}${project.image ? `<img class="case-image" src="${project.image}" alt="${project.imageAlt}">${project.caption ? `<p class="image-note-static">${project.caption}</p>` : ''}` : ''}<section class="case-section"><h3>The goal</h3><p>${project.problem}</p></section><section class="case-section"><h3>What went into it</h3><ul>${project.implementation.map(item => `<li>${item}</li>`).join('')}</ul></section><section class="case-section"><h3>The result</h3><p>${project.result}</p></section>${project.extraImage ? `<img class="case-image" src="${project.extraImage}" alt="Recording Glasses system architecture diagram">` : ''}<section class="case-section"><h3>Code and project notes</h3>${project.repoPrivate ? '<p>The source repository is private. The live demo is available above; use fictional details and a demo password.</p>' : ''}<ul>${project.evidence.map(item => `<li><a href="${sourceUrl(project, item.path)}" target="_blank" rel="noopener noreferrer">${item.label} ↗</a></li>`).join('')}</ul></section>`;
   dialog.showModal();
   document.body.classList.add('modal-open');
   dialog.scrollTop = 0;
